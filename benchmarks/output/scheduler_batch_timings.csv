@@ -1,42 +1,29 @@
 solver,config_json,qasm_arg,Tcomp (s),output_file,Texec (µs),Benchmark
-Enola,benchmarks/powermove_script.py,bv_n14.qasm,296.76,,11992.65,BV-14
-Enola,benchmarks/powermove_script.py,bv_n50.qasm,661.55,,21931.46,BV-50
-Enola,benchmarks/powermove_script.py,bv_n70.qasm,1527.59,,38728.01,BV-70
-Enola,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,4332.37,,248766.15,QFT-18
-Enola,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,10050.22,,572503.81,QFT-29
-Enola,benchmarks/powermove_script.py,vqe_n30.qasm,280.16,,26691.98,VQE-30
-Enola,benchmarks/powermove_script.py,vqe_n50.qasm,477.61,,46648.89,VQE-50
-Enola,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,355.04,,750999.28,"[[144,12,12]]"
-Enola,benchmarks/powermove_script.py,adder_18.qasm,2792.1,,113381.22,Adder-18
-Enola,benchmarks/powermove_script.py,qv_20.qasm,772.0,,106910.61,QV-20
-Enola,benchmarks/powermove_script.py,heisenberg_24.qasm,3251.73,,213841.09,Heisenberg-24
-Enola,benchmarks/powermove_script.py,qaoa_24.qasm,998.78,,97353.43,QAOA-24
-Enola,benchmarks/powermove_script.py,random_24.qasm,1646.63,,132233.37,Random-24
-PowerMove,benchmarks/powermove_script.py,bv_n14.qasm,13.99,,6131.07,BV-14
-PowerMove,benchmarks/powermove_script.py,bv_n50.qasm,8.42,,11468.24,BV-50
-PowerMove,benchmarks/powermove_script.py,bv_n70.qasm,10.67,,21977.15,BV-70
-PowerMove,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,122.54,,68599.36,QFT-18
-PowerMove,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,175.34,,131137.92,QFT-29
-PowerMove,benchmarks/powermove_script.py,vqe_n30.qasm,15.38,,6633.84,VQE-30
-PowerMove,benchmarks/powermove_script.py,vqe_n50.qasm,15.05,,12772.15,VQE-50
-PowerMove,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,38.53,,257627.7,"[[144,12,12]]"
-PowerMove,benchmarks/powermove_script.py,adder_18.qasm,63.43,,47262.29,Adder-18
-PowerMove,benchmarks/powermove_script.py,qv_20.qasm,80.82,,17329.78,QV-20
-PowerMove,benchmarks/powermove_script.py,heisenberg_24.qasm,128.6,,33229.49,Heisenberg-24
-PowerMove,benchmarks/powermove_script.py,qaoa_24.qasm,58.99,,30310.79,QAOA-24
-PowerMove,benchmarks/powermove_script.py,random_24.qasm,62.98,,59896.51,Random-24
-PowerMove,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,239.44,,339967.39,QFT-63
-PowerMove (storage on),benchmarks/powermove_script.py,bv_n14.qasm,13.11,,10534.11,BV-14
-PowerMove (storage on),benchmarks/powermove_script.py,bv_n50.qasm,10.65,,23007.64,BV-50
-PowerMove (storage on),benchmarks/powermove_script.py,bv_n70.qasm,10.68,,45708.92,BV-70
-PowerMove (storage on),benchmarks/powermove_script.py,qft_n18_transpiled.qasm,125.02,,167133.99,QFT-18
-PowerMove (storage on),benchmarks/powermove_script.py,qft_n29_transpiled.qasm,178.09,,338819.06,QFT-29
-PowerMove (storage on),benchmarks/powermove_script.py,vqe_n30.qasm,17.05,,31860.8,VQE-30
-PowerMove (storage on),benchmarks/powermove_script.py,vqe_n50.qasm,15.72,,66545.08,VQE-50
-PowerMove (storage on),benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,36.55,,472588.34,"[[144,12,12]]"
-PowerMove (storage on),benchmarks/powermove_script.py,adder_18.qasm,65.47,,122848.97,Adder-18
-PowerMove (storage on),benchmarks/powermove_script.py,qv_20.qasm,83.08,,31995.25,QV-20
-PowerMove (storage on),benchmarks/powermove_script.py,heisenberg_24.qasm,124.73,,60463.16,Heisenberg-24
-PowerMove (storage on),benchmarks/powermove_script.py,qaoa_24.qasm,60.76,,76537.78,QAOA-24
-PowerMove (storage on),benchmarks/powermove_script.py,random_24.qasm,66.68,,131041.92,Random-24
-PowerMove (storage on),benchmarks/powermove_script.py,qft_n63_transpiled.qasm,236.94,,1097641.07,QFT-63
+PowerMove (storage on),benchmarks/powermove_script.py,qv_20.qasm,63.77,,73399.52,QV-20
+PowerMove,benchmarks/powermove_script.py,heisenberg_24.qasm,103.39,,83086.72,Heisenberg-24
+PowerMove (storage on),benchmarks/powermove_script.py,heisenberg_24.qasm,99.82,,117161.81,Heisenberg-24
+PowerMove,benchmarks/powermove_script.py,qaoa_24.qasm,50.11,,70592.55,QAOA-24
+PowerMove (storage on),benchmarks/powermove_script.py,qaoa_24.qasm,49.55,,133587.68,QAOA-24
+PowerMove,benchmarks/powermove_script.py,random_24.qasm,50.16,,123671.54,Random-24
+PowerMove (storage on),benchmarks/powermove_script.py,random_24.qasm,52.0,,231897.52,Random-24
+PowerMove,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,103.91,,170617.13,QFT-18
+PowerMove (storage on),benchmarks/powermove_script.py,qft_n18_transpiled.qasm,102.48,,315272.85,QFT-18
+PowerMove,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,140.01,,308193.35,QFT-29
+PowerMove (storage on),benchmarks/powermove_script.py,qft_n29_transpiled.qasm,137.09,,651440.02,QFT-29
+PowerMove,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,191.47,,756243.26,QFT-63
+PowerMove (storage on),benchmarks/powermove_script.py,qft_n63_transpiled.qasm,187.73,,1848579.29,QFT-63
+PowerMove,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,31.05,,377861.67,"[[144,12,12]]"
+PowerMove (storage on),benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,31.84,,666040.65,"[[144,12,12]]"
+PowerMove,benchmarks/powermove_script.py,bv_n14.qasm,11.46,,13720.7,BV-14
+PowerMove (storage on),benchmarks/powermove_script.py,bv_n14.qasm,11.59,,19151.56,BV-14
+PowerMove,benchmarks/powermove_script.py,bv_n50.qasm,8.56,,24483.92,BV-50
+PowerMove (storage on),benchmarks/powermove_script.py,bv_n50.qasm,7.4,,37044.09,BV-50
+PowerMove,benchmarks/powermove_script.py,bv_n70.qasm,8.52,,44361.38,BV-70
+PowerMove (storage on),benchmarks/powermove_script.py,bv_n70.qasm,9.43,,67826.72,BV-70
+PowerMove,benchmarks/powermove_script.py,vqe_n30.qasm,11.8,,16816.06,VQE-30
+PowerMove (storage on),benchmarks/powermove_script.py,vqe_n30.qasm,11.65,,50201.59,VQE-30
+PowerMove,benchmarks/powermove_script.py,vqe_n50.qasm,13.05,,29811.56,VQE-50
+PowerMove (storage on),benchmarks/powermove_script.py,vqe_n50.qasm,11.54,,96192.72,VQE-50
+PowerMove,benchmarks/powermove_script.py,adder_18.qasm,49.93,,114853.1,Adder-18
+PowerMove (storage on),benchmarks/powermove_script.py,adder_18.qasm,49.0,,200797.8,Adder-18
+PowerMove,benchmarks/powermove_script.py,qv_20.qasm,65.19,,41107.1,QV-20

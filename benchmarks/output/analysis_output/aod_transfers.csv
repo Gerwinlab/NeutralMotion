@@ -1,5 +1,5 @@
 Benchmark,solver,variant,load_steps,unload_steps,atom_loads,atom_unloads,max_loads_one_qubit,max_unloads_one_qubit
-"[[144,12,12]]",naive_n_dag (FastSA),,62,64,564,564,4,4
+"[[144,12,12]]",naive_n_dag (FastSA),,14,14,440,440,3,3
 "[[144,12,12]]",naive_n_dag (deterministic),slow,2,2,144,144,1,1
 "[[144,12,12]]",naive_n_dag (deterministic),fast,2,2,144,144,1,1
 BV-14,naive_n_dag (FastSA),,1,1,1,1,1,1
@@ -8,26 +8,26 @@ BV-50,naive_n_dag (FastSA),,1,1,1,1,1,1
 BV-50,naive_n_dag (deterministic),,1,1,1,1,1,1
 BV-70,naive_n_dag (FastSA),,1,1,1,1,1,1
 BV-70,naive_n_dag (deterministic),,1,1,1,1,1,1
-QFT-18,naive_n_dag (FastSA),,28,23,61,61,5,5
-QFT-18,naive_n_dag (deterministic),,25,23,61,61,5,5
-QFT-29,naive_n_dag (FastSA),,45,44,177,177,9,9
-QFT-29,naive_n_dag (deterministic),,54,50,187,187,11,11
-QFT-63,naive_n_dag (FastSA),,127,126,435,435,11,11
-QFT-63,naive_n_dag (deterministic),,129,120,483,483,11,11
-VQE-30,naive_n_dag (FastSA),,16,16,16,16,1,1
-VQE-30,naive_n_dag (deterministic),,23,23,23,23,1,1
-VQE-50,naive_n_dag (FastSA),,27,27,27,27,1,1
-VQE-50,naive_n_dag (deterministic),,42,42,42,42,1,1
-Adder-18,naive_n_dag (FastSA),,17,25,31,31,4,4
-Adder-18,naive_n_dag (deterministic),slow,25,26,32,32,4,4
+QFT-18,naive_n_dag (FastSA),,38,32,73,73,6,6
+QFT-18,naive_n_dag (deterministic),,23,23,47,47,4,4
+QFT-29,naive_n_dag (FastSA),,60,60,153,153,9,9
+QFT-29,naive_n_dag (deterministic),,58,57,157,157,8,8
+QFT-63,naive_n_dag (FastSA),,131,120,405,405,10,10
+QFT-63,naive_n_dag (deterministic),,113,88,314,314,8,8
+VQE-30,naive_n_dag (FastSA),,15,15,15,15,1,1
+VQE-30,naive_n_dag (deterministic),,15,15,15,15,1,1
+VQE-50,naive_n_dag (FastSA),,25,25,25,25,1,1
+VQE-50,naive_n_dag (deterministic),,25,25,25,25,1,1
+Adder-18,naive_n_dag (FastSA),,20,28,34,34,4,4
+Adder-18,naive_n_dag (deterministic),slow,17,25,31,31,4,4
 Adder-18,naive_n_dag (deterministic),fast,18,26,32,32,4,4
 QV-20,naive_n_dag (FastSA),,6,6,33,33,3,3
-QV-20,naive_n_dag (deterministic),,6,6,38,38,3,3
+QV-20,naive_n_dag (deterministic),,6,6,34,34,2,2
 Heisenberg-24,naive_n_dag (FastSA),,19,19,85,85,5,5
-Heisenberg-24,naive_n_dag (deterministic),,19,19,79,79,6,6
+Heisenberg-24,naive_n_dag (deterministic),,19,19,77,77,6,6
 QAOA-24,naive_n_dag (FastSA),,15,15,51,51,4,4
 QAOA-24,naive_n_dag (deterministic),,15,15,50,50,4,4
-Random-24,naive_n_dag (FastSA),,38,37,85,85,7,7
+Random-24,naive_n_dag (FastSA),,38,38,86,86,7,7
 Random-24,naive_n_dag (deterministic),,37,37,79,79,5,5
 BV-14,PowerMove (storage off),,25,25,25,25,2,2
 BV-14,PowerMove (storage on),,26,26,26,26,2,2

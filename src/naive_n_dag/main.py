@@ -23,8 +23,8 @@ from naive_n_dag.dag_helper import (
     reorder_cz_layers_by_displacement,
 )
 from naive_n_dag.dynamics import (
-    _PARALLEL_REMOVED, _SIDE_ORDERING_REMOVED, _TSP_GADGET_REPLACED, RYDBERG_RADIUS,
-    TOUR_ORDERINGS, schedule_circuit,
+    _PARALLEL_REMOVED, _SIDE_ORDERING_REMOVED, _TSP_GADGET_REPLACED,
+    TOUR_ORDERINGS, rydberg_radius, schedule_circuit,
 )
 from naive_n_dag.scheduling import (
     count_emitted_timesteps,
@@ -49,11 +49,6 @@ def parse_quantity(value: Any, key: str):
 
 
 _RETIRED_KEYS = {
-    "rydberg_radius": (
-        "Config key 'rydberg_radius' was renamed to 'lattice_spacing' (the SLM trap pitch). "
-        "The Rydberg radius is now the constant RYDBERG_RADIUS = 15 micrometers in "
-        "naive_n_dag.dynamics."
-    ),
     "_side_ordering": _SIDE_ORDERING_REMOVED,
     "parallel": _PARALLEL_REMOVED,
     "tsp_gadget": _TSP_GADGET_REPLACED,
@@ -92,6 +87,9 @@ def _coerce_unit_config(config: dict[str, Any]) -> None:
     config["average_two_gate_time"] = config["average_two_gate_time"].to("seconds")
     config["measurement_time"] = config["measurement_time"].to("seconds")
     config["t_switch"] = config["t_switch"].to("seconds")
+    # Optional: the Rydberg blockade radius; RYDBERG_RADIUS (15 micrometers) when absent.
+    if "rydberg_radius" in config:
+        config["rydberg_radius"] = parse_quantity(config["rydberg_radius"], "rydberg_radius").to("meter")
 
 
 def load_config(path: PathLike) -> dict[str, Any]:
@@ -525,7 +523,7 @@ def main(
         qasm_filename=source_path.name,
         final_time=str(final_time_us),
         lattice_spacing=str(config["lattice_spacing"].to("micrometers")),
-        rydberg_radius=f"{RYDBERG_RADIUS * 1e6:g} micrometer",
+        rydberg_radius=f"{rydberg_radius(config) * 1e6:g} micrometer",
         fill_seed=fill_seed,
         events=event_log,
         initial_qubits=qubits,

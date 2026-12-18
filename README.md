@@ -286,7 +286,7 @@ Everything the notebooks write goes to `Examples/OUTPUT/`.
 ## Benchmark Scripts
 
 - `benchmarks/qldpc_notebook.ipynb` runs `naive_n_dag` on every QASM in `inputs/qasm_files/qLDPC/` with its FastSA and deterministic configs (`benchmarks/configs/qLDPC/`) and saves the execution and compile times to `benchmarks/output/qLDPC/qldpc_timings.csv`.
-- `benchmarks/powermove_script.py` is used to generate runtime data for running `[[144,12,12]]` with Enola and PowerMove.
+- `benchmarks/powermove_script.py` runs PowerMove and Enola on a QASM circuit and reports their execution times; it also scores PowerMove's schedule with `benchmarks/fidelity.py`, using our parameters and PowerMove's own.
 - This script requires cloning the PowerMove repository before use.
 
 ## AI Usage Note

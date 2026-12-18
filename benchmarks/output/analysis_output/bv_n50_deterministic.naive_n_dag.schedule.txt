@@ -1,210 +1,208 @@
 solver: naive_n_dag
 qasm_file: bv_n50.qasm
 transpile: optimization_level=2 basis_gates=u1,u2,u3,cz,id
-final_time: 7399.231459808134 microsecond
-lattice_spacing: 14.999999999999998 micrometer
-rydberg_radius: 15 micrometer
+final_time: 7044.025542642882 microsecond
+lattice_spacing: 12.0 micrometer
+rydberg_radius: 10 micrometer
 random number seed: 0
 
 T=0
 initialize q[0] -> (0,0); q[1] -> (2,4); q[2] -> (0,8); q[3] -> (4,2); q[4] -> (8,0); q[5] -> (8,8); q[6] -> (4,6); q[7] -> (10,0); q[8] -> (10,6); q[9] -> (10,8); q[10] -> (6,4); q[11] -> (2,2); q[12] -> (12,0); q[13] -> (2,6); q[14] -> (12,2); q[15] -> (6,2); q[16] -> (12,4); q[17] -> (12,6); q[18] -> (12,8); q[19] -> (14,0); q[20] -> (14,2); q[21] -> (6,6); q[22] -> (14,4); q[23] -> (0,2); q[24] -> (0,4); q[25] -> (0,6); q[26] -> (14,6); q[27] -> (2,0); q[28] -> (2,8); q[29] -> (14,8); q[30] -> (16,0); q[31] -> (16,2); q[32] -> (4,0); q[33] -> (4,8); q[34] -> (16,4); q[35] -> (16,6); q[36] -> (16,8); q[37] -> (6,0); q[38] -> (18,0); q[39] -> (6,8); q[40] -> (18,2); q[41] -> (18,4); q[42] -> (18,6); q[43] -> (8,2); q[44] -> (8,4); q[45] -> (8,6); q[46] -> (10,2); q[47] -> (10,4); q[48] -> (18,8); q[49] -> (4,4);
 T=1
-u2(0, pi) q[1]; u2(0, pi) q[3]; u2(0, pi) q[6]; u2(0, pi) q[10]; u2(0, pi) q[11]; u2(0, pi) q[13]; u2(0, pi) q[15]; u2(0, pi) q[21]; u2(0, pi) q[23]; u2(0, pi) q[24]; u2(0, pi) q[25]; u2(0, pi) q[27]; u2(0, pi) q[28]; u2(0, pi) q[32]; u2(0, pi) q[33]; u2(0, pi) q[37]; u2(0, pi) q[39]; u2(0, pi) q[43]; u2(0, pi) q[44]; u2(0, pi) q[45]; u2(0, pi) q[46]; u2(0, pi) q[47]; u3(pi, -pi/2, pi/2) q[49]; measure q[0] -> c0[0]; measure q[2] -> c0[2]; measure q[4] -> c0[4]; measure q[5] -> c0[5]; measure q[7] -> c0[7]; measure q[8] -> c0[8]; measure q[9] -> c0[9]; measure q[12] -> c0[12]; measure q[14] -> c0[14]; measure q[16] -> c0[16]; measure q[17] -> c0[17]; measure q[18] -> c0[18]; measure q[19] -> c0[19]; measure q[20] -> c0[20]; measure q[22] -> c0[22]; measure q[26] -> c0[26]; measure q[29] -> c0[29]; measure q[30] -> c0[30]; measure q[31] -> c0[31]; measure q[34] -> c0[34]; measure q[35] -> c0[35]; measure q[36] -> c0[36]; measure q[38] -> c0[38]; measure q[40] -> c0[40]; measure q[41] -> c0[41]; measure q[42] -> c0[42]; measure q[48] -> c0[48];
+u2(-pi/2, -pi) q[1]; u2(0, pi) q[3]; u2(0, pi) q[6]; u2(0, pi) q[10]; u2(0, pi) q[11]; u2(0, pi) q[13]; u2(0, pi) q[15]; u2(0, pi) q[21]; u2(0, pi) q[23]; u2(0, pi) q[24]; u2(0, pi) q[25]; u2(0, pi) q[27]; u2(0, pi) q[28]; u2(0, pi) q[32]; u2(0, pi) q[33]; u2(0, pi) q[37]; u2(0, pi) q[39]; u2(0, pi) q[43]; u2(0, pi) q[44]; u2(0, pi) q[45]; u2(0, pi) q[46]; u2(0, pi) q[47]; measure q[0] -> c0[0]; measure q[2] -> c0[2]; measure q[4] -> c0[4]; measure q[5] -> c0[5]; measure q[7] -> c0[7]; measure q[8] -> c0[8]; measure q[9] -> c0[9]; measure q[12] -> c0[12]; measure q[14] -> c0[14]; measure q[16] -> c0[16]; measure q[17] -> c0[17]; measure q[18] -> c0[18]; measure q[19] -> c0[19]; measure q[20] -> c0[20]; measure q[22] -> c0[22]; measure q[26] -> c0[26]; measure q[29] -> c0[29]; measure q[30] -> c0[30]; measure q[31] -> c0[31]; measure q[34] -> c0[34]; measure q[35] -> c0[35]; measure q[36] -> c0[36]; measure q[38] -> c0[38]; measure q[40] -> c0[40]; measure q[41] -> c0[41]; measure q[42] -> c0[42]; measure q[48] -> c0[48];
 T=2
 load q[49] -> (4,4) : (3,4)
 T=3
 cz q[1],q[49];
 T=4
-u2(0, pi) q[1];
+u2(0, pi/2) q[1]; u3(pi, -2.553590050042226, 0.5880026035475674) q[49];
 T=5
 measure q[1] -> c0[1];
 T=6
-move q[49] (3,4) : (3,3)
+move q[49] (3,4) : (3,2)
 T=7
-move q[49] (3,3) : (4,3)
-T=8
 cz q[3],q[49];
-T=9
+T=8
 u2(0, pi) q[3];
-T=10
+T=9
 measure q[3] -> c0[3];
+T=10
+move q[49] (3,2) : (3,5)
 T=11
-move q[49] (4,3) : (4,4)
+move q[49] (3,5) : (4,5)
 T=12
-move q[49] (4,4) : (4,5)
-T=13
 cz q[6],q[49];
-T=14
+T=13
 u2(0, pi) q[6];
-T=15
+T=14
 measure q[6] -> c0[6];
-T=16
+T=15
 move q[49] (4,5) : (6,5)
-T=17
+T=16
 cz q[10],q[49];
-T=18
+T=17
 u2(0, pi) q[10];
-T=19
+T=18
 measure q[10] -> c0[10];
-T=20
+T=19
 move q[49] (6,5) : (3,5)
-T=21
+T=20
 move q[49] (3,5) : (3,2)
-T=22
+T=21
 cz q[11],q[49];
-T=23
+T=22
 u2(0, pi) q[11];
-T=24
+T=23
 measure q[11] -> c0[11];
-T=25
+T=24
 move q[49] (3,2) : (3,6)
-T=26
+T=25
 cz q[13],q[49];
-T=27
+T=26
 u2(0, pi) q[13];
-T=28
+T=27
 measure q[13] -> c0[13];
-T=29
+T=28
 move q[49] (3,6) : (3,3)
-T=30
+T=29
 move q[49] (3,3) : (5,3)
-T=31
+T=30
 move q[49] (5,3) : (5,2)
-T=32
+T=31
 cz q[15],q[49];
-T=33
+T=32
 u2(0, pi) q[15];
-T=34
+T=33
 measure q[15] -> c0[15];
-T=35
+T=34
 move q[49] (5,2) : (5,6)
-T=36
+T=35
 cz q[21],q[49];
-T=37
+T=36
 u2(0, pi) q[21];
-T=38
+T=37
 measure q[21] -> c0[21];
-T=39
+T=38
 move q[49] (5,6) : (5,3)
-T=40
+T=39
 move q[49] (5,3) : (0,3)
-T=41
+T=40
 cz q[23],q[49];
-T=42
+T=41
 u2(0, pi) q[23];
-T=43
+T=42
 measure q[23] -> c0[23];
-T=44
+T=43
 cz q[24],q[49];
-T=45
+T=44
 u2(0, pi) q[24];
-T=46
+T=45
 measure q[24] -> c0[24];
-T=47
+T=46
 move q[49] (0,3) : (1,3)
-T=48
+T=47
 move q[49] (1,3) : (1,6)
-T=49
+T=48
 cz q[25],q[49];
-T=50
+T=49
 u2(0, pi) q[25];
-T=51
+T=50
 measure q[25] -> c0[25];
-T=52
+T=51
 move q[49] (1,6) : (1,0)
-T=53
+T=52
 cz q[27],q[49];
-T=54
+T=53
 u2(0, pi) q[27];
-T=55
+T=54
 measure q[27] -> c0[27];
-T=56
+T=55
 move q[49] (1,0) : (1,7)
-T=57
+T=56
 move q[49] (1,7) : (2,7)
-T=58
+T=57
 cz q[28],q[49];
-T=59
+T=58
 u2(0, pi) q[28];
-T=60
+T=59
 measure q[28] -> c0[28];
-T=61
+T=60
 move q[49] (2,7) : (5,7)
-T=62
+T=61
 move q[49] (5,7) : (5,0)
-T=63
+T=62
 cz q[32],q[49];
-T=64
+T=63
 u2(0, pi) q[32];
-T=65
+T=64
 measure q[32] -> c0[32];
+T=65
+move q[49] (5,0) : (5,8)
 T=66
-move q[49] (5,0) : (5,8)
-T=67
 cz q[33],q[49];
-T=68
+T=67
 u2(0, pi) q[33];
-T=69
+T=68
 measure q[33] -> c0[33];
-T=70
+T=69
 move q[49] (5,8) : (5,0)
-T=71
+T=70
 cz q[37],q[49];
-T=72
+T=71
 u2(0, pi) q[37];
-T=73
+T=72
 measure q[37] -> c0[37];
-T=74
+T=73
 move q[49] (5,0) : (5,8)
-T=75
+T=74
 cz q[39],q[49];
-T=76
+T=75
 u2(0, pi) q[39];
-T=77
+T=76
 measure q[39] -> c0[39];
-T=78
+T=77
 move q[49] (5,8) : (5,3)
-T=79
+T=78
 move q[49] (5,3) : (8,3)
-T=80
+T=79
 cz q[43],q[49];
-T=81
+T=80
 u2(0, pi) q[43];
-T=82
+T=81
 measure q[43] -> c0[43];
-T=83
+T=82
 cz q[44],q[49];
-T=84
+T=83
 u2(0, pi) q[44];
-T=85
+T=84
 measure q[44] -> c0[44];
-T=86
+T=85
 move q[49] (8,3) : (9,3)
-T=87
+T=86
 move q[49] (9,3) : (9,6)
-T=88
+T=87
 cz q[45],q[49];
-T=89
+T=88
 u2(0, pi) q[45];
-T=90
+T=89
 measure q[45] -> c0[45];
-T=91
+T=90
 move q[49] (9,6) : (9,3)
-T=92
+T=91
 move q[49] (9,3) : (10,3)
-T=93
+T=92
 cz q[46],q[49];
-T=94
+T=93
 u2(0, pi) q[46];
-T=95
+T=94
 measure q[46] -> c0[46];
-T=96
+T=95
 cz q[47],q[49];
-T=97
+T=96
 u2(0, pi) q[47]; u2(0, pi) q[49];
-T=98
+T=97
 measure q[47] -> c0[47];
-T=99
+T=98
 move q[49] (10,3) : (4,3)
-T=100
+T=99
 unload q[49] -> (4,3) : (4,4)

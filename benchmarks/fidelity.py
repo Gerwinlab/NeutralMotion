@@ -1,9 +1,14 @@
 """Fidelity estimate of a schedule file, after the Atomique model.
 
 F = F_1Q * F_2Q * F_transfer * F_mov, with F_mov = heating * motion loss *
-cooling * decoherence (H. Wang et al., "Atomique: A Quantum Compiler for
-Reconfigurable Neutral Atom Arrays", ISCA 2024, Sec. IV and V-A; parameters
-from its Table I). Everything is read from the schedule: gates and transfers
+decoherence (H. Wang et al., "Atomique: A Quantum Compiler for Reconfigurable
+Neutral Atom Arrays", ISCA 2024, Sec. IV and V-A). Heating per constant-jerk leg
+and motion loss follow D. Bluvstein et al., Nature 604, 451 (2022), Methods
+(Eq. 2 and the Poisson loss above N_max), as Atomique does. Gate fidelities and
+the trap are from A. G. Radnaev et al., PRX Quantum 6, 030334 (2025); transfer
+fidelity from H. J. Manetsch et al., Nature 647, 60 (2025). Cooling is off by
+default (the paper does not model it); --cooling turns on Atomique's.
+Everything is read from the schedule: gates and transfers
 are counted from its statements, decoherence uses its final_time, and each
 straight move leg heats its atoms by the formula for its movement_shape. The
 config only supplies max_acceleration, movement_shape and (for Quintic_Spline)
@@ -11,7 +16,7 @@ lattice_spacing. Details: benchmarks/FIDELITY.md.
 
 Usage (from the repository root):
 
-    python benchmarks/fidelity.py <schedule.txt> <config.json> [--csv trace.csv]
+    python benchmarks/fidelity.py <schedule.txt> <config.json> [--csv trace.csv] [--cooling]
 """
 
 from __future__ import annotations
@@ -25,15 +30,23 @@ import re
 
 import pint
 
-# Atomique Table I (neutral atoms).
-F_1Q = 0.99992            # one-qubit gate fidelity
-F_2Q = 0.9975             # two-qubit gate fidelity
-P_LOSS_TRANSFER = 0.0068  # atom loss per SLM <-> AOD transfer
-T1 = 15.0                 # coherence time, s
-X_ZPF = 38e-9             # zero-point size of the trapped atom, m
-OMEGA_0 = 2 * math.pi * 80e3  # trap frequency, rad/s
-LAMBDA = 0.109            # heating error per vibrational quantum, in units of 2Q error
-N_VIB_MAX = 33            # n_vib scale of the motion-induced loss formula
+HBAR = 1.054571817e-34    # J s
+
+# Radnaev et al., Sec. 3.
+F_1Q = 0.99902            # local (laser-addressed) one-qubit gate fidelity
+F_2Q = 0.9935             # CZ gate fidelity, atom loss included
+T2 = 2.8                  # clock-qubit coherence time with dynamical decoupling, s
+# Radnaev et al., Methods 6.1-6.2 and Sec. 3: Cs-133 in a 1 mK, 60.9 kHz tweezer at 2.6 uK.
+M_ATOM = 132.905 * 1.66053907e-27  # kg
+OMEGA_0 = 2 * math.pi * 60.9e3     # radial trap frequency, rad/s
+X_ZPF = math.sqrt(HBAR / (2 * M_ATOM * OMEGA_0))  # zero-point size, Bluvstein et al. convention, 25 nm
+# Atomique Table/Sec. IV after Bluvstein et al.: an atom is lost above this many quanta.
+N_VIB_MAX = 33
+# Manetsch et al.: one-way transfer fidelity 99.81%, loss included.
+P_LOSS_TRANSFER = 1 - 0.9981  # error per SLM <-> AOD transfer
+# Doppler estimate from Radnaev's k_eff, t_2q = 0.416 us and axial 11.5 kHz trap (c = 1/2).
+LAMBDA = 0.03             # heating error per vibrational quantum, in units of 2Q error
+# Atomique Table I.
 N_VIB_COOL = 15           # cooling threshold
 QUINTIC = 10 / math.sqrt(3)  # a quintic leg of length D with peak acceleration a takes sqrt(QUINTIC D / a)
 
@@ -72,7 +85,10 @@ def quintic_leg_n_vib(distance, acceleration):
 
 
 def p_loss_motion(n_vib):
-    """Probability that an atom with ``n_vib`` quanta is lost when moved."""
+    """Probability that an atom with mean ``n_vib`` quanta is lost when moved.
+
+    Poisson population above N_VIB_MAX (Bluvstein et al., Methods; Atomique Sec. IV).
+    """
     if n_vib <= 0:
         return 0.0
     return 1 - 0.5 * (1 + math.erf((N_VIB_MAX - n_vib) / math.sqrt(2 * n_vib)))
@@ -82,8 +98,12 @@ def _slm(position):
     return position[0] % 2 == 0 and position[1] % 2 == 0
 
 
-def estimate(schedule_path, config):
-    """Return (factors, counts, rows, n_atoms, final_time_us) for one schedule."""
+def estimate(schedule_path, config, cooling=False, parameters=None):
+    """Return (factors, counts, rows, n_atoms, final_time_us) for one schedule; ``cooling=True`` adds Atomique's cooling.
+
+    ``parameters`` overrides F_1Q, F_2Q and P_LOSS_TRANSFER by name.
+    """
+    p = {"F_1Q": F_1Q, "F_2Q": F_2Q, "P_LOSS_TRANSFER": P_LOSS_TRANSFER, **(parameters or {})}
     units = pint.UnitRegistry()
     acceleration = units.Quantity(config["max_acceleration"]).to("m/s^2").magnitude
     per_leg = leg_n_vib(acceleration)
@@ -124,12 +144,12 @@ def estimate(schedule_path, config):
                 counts["moved legs"] += legs
                 factors["motion loss"] *= 1 - p_loss_motion(n_vib[q])
                 if kind in ("load", "unload"):
-                    factors["transfer loss"] *= 1 - P_LOSS_TRANSFER
+                    factors["transfer loss"] *= 1 - p["P_LOSS_TRANSFER"]
                     counts["transfers"] += 1
                     (loaded.add if kind == "load" else loaded.discard)(q)
             # Cooling swaps the whole AOD with a cooled array: two CZs per AOD atom, quanta reset.
-            if any(n_vib[q] > N_VIB_COOL for q in loaded):
-                factors["cooling"] *= F_2Q ** (2 * len(loaded))
+            if cooling and any(n_vib[q] > N_VIB_COOL for q in loaded):
+                factors["cooling"] *= p["F_2Q"] ** (2 * len(loaded))
                 counts["cooling events"] += 1
                 for q in loaded:
                     n_vib[q] = 0.0
@@ -140,14 +160,15 @@ def estimate(schedule_path, config):
                     continue
                 ids = [int(q) for q in _QUBIT.findall(statement.split("->")[0])]
                 if len(ids) == 1:
-                    factors["1q gates"] *= F_1Q
+                    factors["1q gates"] *= p["F_1Q"]
                     counts["1q gates"] += 1
                 elif len(ids) == 2:
-                    factors["2q gates"] *= F_2Q
+                    factors["2q gates"] *= p["F_2Q"]
                     counts["2q gates"] += 1
-                    # Heating counts the AOD atom's quanta (summed if both are in the AOD).
-                    hot = sum(n_vib[q] for q in ids if q in loaded)
-                    factors["heating"] *= 1 - LAMBDA * (1 - F_2Q) * hot
+                    # Heating counts both atoms' quanta, whether they sit in the AOD or an SLM
+                    # trap: an atom keeps its quanta when unloaded.
+                    hot = sum(n_vib[q] for q in ids)
+                    factors["heating"] *= 1 - LAMBDA * (1 - p["F_2Q"]) * hot
             kind = "gate"
         rows.append({"step": step, "kind": kind, "max n_vib": max(n_vib.values(), default=0.0),
                      **{f"F {k}": v for k, v in factors.items()}, "F (no decoherence)": math.prod(factors.values())})
@@ -156,16 +177,21 @@ def estimate(schedule_path, config):
     return factors, counts, rows, len(n_vib), final_time_us
 
 
+def decoherence(n_atoms, time_us, t2=T2):
+    """Decoherence of every atom over the whole schedule: exp(-N * T / T2)."""
+    return math.exp(-n_atoms * time_us * 1e-6 / t2)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("schedule", type=pathlib.Path, help="schedule .txt written by naive_n_dag or naive_dag")
     parser.add_argument("config", type=pathlib.Path, help="the JSON config the schedule was made with")
     parser.add_argument("--csv", type=pathlib.Path, help="write the per-timestep trace to this CSV")
+    parser.add_argument("--cooling", action="store_true", help="cool the AOD as Atomique does (off by default)")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    factors, counts, rows, n_atoms, final_time_us = estimate(args.schedule, config)
-    # Decoherence of every atom over the whole schedule: exp(-N * T / T1).
-    factors["decoherence"] = math.exp(-n_atoms * final_time_us * 1e-6 / T1)
+    factors, counts, rows, n_atoms, final_time_us = estimate(args.schedule, config, cooling=args.cooling)
+    factors["decoherence"] = decoherence(n_atoms, final_time_us)
     print(f"atoms={n_atoms} timesteps={len(rows)} final_time={final_time_us:.6g} us")
     print("counts: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
     print("factors: " + ", ".join(f"{k}={v:.6g}" for k, v in factors.items()))

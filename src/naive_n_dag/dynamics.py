@@ -31,9 +31,18 @@ from .dag_helper import _is_reorderable_cz, format_node_line, op_node_signature
 from .grid import Qubit
 from .tsp_gadget import EDGE_CAP, GadgetError, build_gadget, decode_gadget_tour
 
-# Rydberg blockade radius in meters (15 micrometers). It decides which two-qubit
-# gates may share a Rydberg pulse and must exceed lattice_spacing / 2.
+# Default Rydberg blockade radius in meters (15 micrometers), used when a config
+# has no rydberg_radius. It decides which two-qubit gates may share a Rydberg
+# pulse and must exceed lattice_spacing / 2.
 RYDBERG_RADIUS = 15e-6
+
+
+def rydberg_radius(config):
+    """The config's rydberg_radius in meters, or RYDBERG_RADIUS when it is not set."""
+    radius = config.get("rydberg_radius")
+    if radius is None:
+        return RYDBERG_RADIUS
+    return radius.to("meter").magnitude if hasattr(radius, "to") else float(radius)
 
 MoveEvent = tuple[str, int, tuple[int, int], tuple[int, int]]
 GateEvent = tuple[str, str]
@@ -989,13 +998,14 @@ def _gate_parts(line):
 
 
 def _blockade_sq(config):
-    """Squared RYDBERG_RADIUS in grid steps; one step is lattice_spacing / 2."""
+    """Squared Rydberg radius in grid steps; one step is lattice_spacing / 2."""
     step = (config.get("_motion_parameters") or _motion_parameters(config))[0]
-    blockade_sq = (RYDBERG_RADIUS / step) ** 2
+    radius = rydberg_radius(config)
+    blockade_sq = (radius / step) ** 2
     if blockade_sq <= 1 + 1e-9:
         raise ValueError(
             "lattice_spacing / 2 must be smaller than the Rydberg radius "
-            f"({RYDBERG_RADIUS * 1e6:g} micrometers) so gate partners interact."
+            f"({radius * 1e6:g} micrometers) so gate partners interact."
         )
     return blockade_sq
 

@@ -158,7 +158,8 @@ atom passes must be checked separately with Section 3.
 
 ### 5.1 Two-qubit gates
 
-The Rydberg radius is `RYDBERG_RADIUS = 15 micrometers`. A two-qubit gate can
+The Rydberg radius is the config key `rydberg_radius` (default 15 micrometers,
+`RYDBERG_RADIUS` in `dynamics.py`). A two-qubit gate can
 run only when its two atoms are **strictly closer** than the Rydberg radius.
 Which tweezer each atom is in does not matter: both may be in SLM traps, both
 in the AOD, or one of each. With traps 15 micrometers apart, neighbouring
@@ -175,7 +176,7 @@ for.
 ### 5.2 Simultaneous two-qubit gates
 
 Two-qubit gates may share one pulse only when every atom of each gate is at
-least `RYDBERG_RADIUS` from every atom of every other gate in that pulse.
+least the Rydberg radius from every atom of every other gate in that pulse.
 Atoms that are not part of the pulse are not checked. Gates that would
 interfere must run in separate pulses, and each pulse is charged its own time
 (Section 7.3).

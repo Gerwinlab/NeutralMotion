@@ -1,9 +1,9 @@
 solver: naive_n_dag
 qasm_file: bb_n144_k12_d12_cz_syndrome.qasm
 qubit_registers: data=q[0:144] ax=q[144:216] az=q[216:288]
-final_time: 10989.295422211308 microsecond
-lattice_spacing: 14.999999999999998 micrometer
-rydberg_radius: 15 micrometer
+final_time: 10596.189688371522 microsecond
+lattice_spacing: 12.0 micrometer
+rydberg_radius: 10 micrometer
 random number seed: 0
 
 T=0

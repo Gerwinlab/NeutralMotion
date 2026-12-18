@@ -1,87 +1,74 @@
 Benchmark,solver,placement,variant,config,qasm,Tcomp (s),Texec (µs),exit_code,output_file
-"[[144,12,12]]",naive_n_dag (FastSA),fastsa,,benchmarks/configs/bb144/bb144_n_fastsa_k1000.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,199.59401205000177,456548.2761947857,0.0,benchmarks/output/analysis_output/bb144_n_fastsa_k1000.naive_n_dag.schedule.txt
-"[[144,12,12]]",naive_n_dag (deterministic),deterministic,slow,benchmarks/configs/bb144/bb144_n_deterministic_powermove.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,187.06786703900437,10989.295422211308,0.0,benchmarks/output/analysis_output/bb144_n_deterministic_powermove.naive_n_dag.schedule.txt
-"[[144,12,12]]",naive_n_dag (deterministic),deterministic,fast,benchmarks/configs/bb144/bb144_n_deterministic_powermove_noscreen.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,91.84332408900082,14136.285697330724,0.0,benchmarks/output/analysis_output/bb144_n_deterministic_powermove_noscreen.naive_n_dag.schedule.txt
-"[[144,12,12]]",naive_n_dag (random),random,,benchmarks/configs/bb144/bb144_n_random.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,1.6097415900003398,514577.31156056,0.0,benchmarks/output/analysis_output/bb144_n_random.naive_n_dag.schedule.txt
-"[[144,12,12]]",naive_dag,naive,,benchmarks/configs/bb144/bb144_n_fastsa_k1000.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,0.6121433079970302,811552.3305655667,0.0,benchmarks/output/analysis_output/bb144.naive_dag.schedule.txt
-BV-14,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n14.json,inputs/qasm_files/bv/bv_n14.qasm,63.19468891299039,3669.175655905893,0.0,benchmarks/output/analysis_output/bv_n14.naive_n_dag.schedule.txt
-BV-14,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n14_deterministic.json,inputs/qasm_files/bv/bv_n14.qasm,0.0334952450066339,3989.0569400442814,0.0,benchmarks/output/analysis_output/bv_n14_deterministic.naive_n_dag.schedule.txt
-BV-14,naive_dag,naive,,benchmarks/configs/bv/bv_n14.json,inputs/qasm_files/bv/bv_n14.qasm,0.0185090830054832,4778.041409821137,0.0,benchmarks/output/analysis_output/bv_n14.naive_dag.schedule.txt
-BV-50,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n50.json,inputs/qasm_files/bv/bv_n50.qasm,16.2772821940016,7928.317032746632,0.0,benchmarks/output/analysis_output/bv_n50.naive_n_dag.schedule.txt
-BV-50,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n50_deterministic.json,inputs/qasm_files/bv/bv_n50.qasm,0.0572440060059307,7399.231459808134,0.0,benchmarks/output/analysis_output/bv_n50_deterministic.naive_n_dag.schedule.txt
-BV-50,naive_dag,naive,,benchmarks/configs/bv/bv_n50.json,inputs/qasm_files/bv/bv_n50.qasm,0.0310648720042081,11136.078273284062,0.0,benchmarks/output/analysis_output/bv_n50.naive_dag.schedule.txt
-BV-70,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n70.json,inputs/qasm_files/bv/bv_n70.qasm,16.823632129002362,16549.787262564387,0.0,benchmarks/output/analysis_output/bv_n70.naive_n_dag.schedule.txt
-BV-70,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n70_deterministic.json,inputs/qasm_files/bv/bv_n70.qasm,0.0820999209972797,13820.106999148848,0.0,benchmarks/output/analysis_output/bv_n70_deterministic.naive_n_dag.schedule.txt
-BV-70,naive_dag,naive,,benchmarks/configs/bv/bv_n70.json,inputs/qasm_files/bv/bv_n70.qasm,0.1170688080019317,17836.664657365578,0.0,benchmarks/output/analysis_output/bv_n70.naive_dag.schedule.txt
-QFT-18,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n18.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,134.46147051700973,58423.317912926985,0.0,benchmarks/output/analysis_output/qft_n18.naive_n_dag.schedule.txt
-QFT-18,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n18_deterministic.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,30.079762113004108,48582.3828183676,0.0,benchmarks/output/analysis_output/qft_n18_deterministic.naive_n_dag.schedule.txt
-QFT-18,naive_dag,naive,,benchmarks/configs/qft/qft_n18.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,0.3204210919939214,126330.15498210774,0.0,benchmarks/output/analysis_output/qft_n18.naive_dag.schedule.txt
-QFT-29,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n29.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,101.1786120149918,116352.69605418718,0.0,benchmarks/output/analysis_output/qft_n29.naive_n_dag.schedule.txt
-QFT-29,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n29_deterministic.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,23.315334804996382,122189.11889177338,0.0,benchmarks/output/analysis_output/qft_n29_deterministic.naive_n_dag.schedule.txt
-QFT-29,naive_dag,naive,,benchmarks/configs/qft/qft_n29.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,0.6141915479965974,335938.5702894245,0.0,benchmarks/output/analysis_output/qft_n29.naive_dag.schedule.txt
-QFT-63,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n63.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,32.07849670200085,529530.1586237992,0.0,benchmarks/output/analysis_output/qft_n63.naive_n_dag.schedule.txt
-QFT-63,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n63_deterministic.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,43.35906631399121,352725.74911775894,0.0,benchmarks/output/analysis_output/qft_n63_deterministic.naive_n_dag.schedule.txt
-QFT-63,naive_dag,naive,,benchmarks/configs/qft/qft_n63.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,1.502240009009256,1146333.1450282503,0.0,benchmarks/output/analysis_output/qft_n63.naive_dag.schedule.txt
-VQE-30,naive_n_dag (FastSA),fastsa,,benchmarks/configs/vqe/vqe_n30.json,inputs/qasm_files/vqe/vqe_n30.qasm,16.97896090200811,9796.392771926148,0.0,benchmarks/output/analysis_output/vqe_n30.naive_n_dag.schedule.txt
-VQE-30,naive_n_dag (deterministic),deterministic,,benchmarks/configs/vqe/vqe_n30_deterministic.json,inputs/qasm_files/vqe/vqe_n30.qasm,0.051436925001326,8424.21492917525,0.0,benchmarks/output/analysis_output/vqe_n30_deterministic.naive_n_dag.schedule.txt
-VQE-30,naive_dag,naive,,benchmarks/configs/vqe/vqe_n30.json,inputs/qasm_files/vqe/vqe_n30.qasm,0.0295410559920128,21392.588347992456,0.0,benchmarks/output/analysis_output/vqe_n30.naive_dag.schedule.txt
-VQE-50,naive_n_dag (FastSA),fastsa,,benchmarks/configs/vqe/vqe_n50.json,inputs/qasm_files/vqe/vqe_n50.qasm,18.31375631700212,23861.837659491328,0.0,benchmarks/output/analysis_output/vqe_n50.naive_n_dag.schedule.txt
-VQE-50,naive_n_dag (deterministic),deterministic,,benchmarks/configs/vqe/vqe_n50_deterministic.json,inputs/qasm_files/vqe/vqe_n50.qasm,0.0847412160073872,14326.432121709877,0.0,benchmarks/output/analysis_output/vqe_n50_deterministic.naive_n_dag.schedule.txt
-VQE-50,naive_dag,naive,,benchmarks/configs/vqe/vqe_n50.json,inputs/qasm_files/vqe/vqe_n50.qasm,0.0668555930024012,35496.039570993606,0.0,benchmarks/output/analysis_output/vqe_n50.naive_dag.schedule.txt
-Adder-18,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/adder_18.json,inputs/qasm_files/general/adder_18.qasm,25.58462417899864,27497.324105397576,0.0,benchmarks/output/analysis_output/adder_18.naive_n_dag.schedule.txt
-Adder-18,naive_n_dag (deterministic),deterministic,slow,benchmarks/configs/general/adder_18_deterministic.json,inputs/qasm_files/general/adder_18.qasm,18.43353093099722,18752.72920559501,0.0,benchmarks/output/analysis_output/adder_18_deterministic.naive_n_dag.schedule.txt
-Adder-18,naive_n_dag (deterministic),deterministic,fast,benchmarks/configs/general/adder_18_deterministic_noscreen.json,inputs/qasm_files/general/adder_18.qasm,2.927384727008757,20677.63992848694,0.0,benchmarks/output/analysis_output/adder_18_deterministic_noscreen.naive_n_dag.schedule.txt
-Adder-18,naive_dag,naive,,benchmarks/configs/general/adder_18.json,inputs/qasm_files/general/adder_18.qasm,0.0742128069978207,49952.334870884566,0.0,benchmarks/output/analysis_output/adder_18.naive_dag.schedule.txt
-QV-20,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/qv_20.json,inputs/qasm_files/general/qv_20.qasm,46.39745435499936,30050.36464238829,0.0,benchmarks/output/analysis_output/qv_20.naive_n_dag.schedule.txt
-QV-20,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/qv_20_deterministic.json,inputs/qasm_files/general/qv_20.qasm,3.749483395993593,18670.08067809285,0.0,benchmarks/output/analysis_output/qv_20_deterministic.naive_n_dag.schedule.txt
-QV-20,naive_dag,naive,,benchmarks/configs/general/qv_20.json,inputs/qasm_files/general/qv_20.qasm,0.1439741719950689,41019.05865022929,0.0,benchmarks/output/analysis_output/qv_20.naive_dag.schedule.txt
-Heisenberg-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/heisenberg_24.json,inputs/qasm_files/general/heisenberg_24.qasm,44.751235162999365,36725.94675076629,0.0,benchmarks/output/analysis_output/heisenberg_24.naive_n_dag.schedule.txt
-Heisenberg-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/heisenberg_24_deterministic.json,inputs/qasm_files/general/heisenberg_24.qasm,3.13511417999689,26826.12363737188,0.0,benchmarks/output/analysis_output/heisenberg_24_deterministic.naive_n_dag.schedule.txt
-Heisenberg-24,naive_dag,naive,,benchmarks/configs/general/heisenberg_24.json,inputs/qasm_files/general/heisenberg_24.qasm,0.2040325090056285,74815.67211175564,0.0,benchmarks/output/analysis_output/heisenberg_24.naive_dag.schedule.txt
-QAOA-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/qaoa_24.json,inputs/qasm_files/general/qaoa_24.qasm,31.168019799995815,21542.47948435162,0.0,benchmarks/output/analysis_output/qaoa_24.naive_n_dag.schedule.txt
-QAOA-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/qaoa_24_deterministic.json,inputs/qasm_files/general/qaoa_24.qasm,2.7057422579964623,14074.64583133948,0.0,benchmarks/output/analysis_output/qaoa_24_deterministic.naive_n_dag.schedule.txt
-QAOA-24,naive_dag,naive,,benchmarks/configs/general/qaoa_24.json,inputs/qasm_files/general/qaoa_24.qasm,0.0941472859994974,47368.31087126696,0.0,benchmarks/output/analysis_output/qaoa_24.naive_dag.schedule.txt
-Random-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/random_24.json,inputs/qasm_files/general/random_24.qasm,30.40036239899928,57182.68782768391,0.0,benchmarks/output/analysis_output/random_24.naive_n_dag.schedule.txt
-Random-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/random_24_deterministic.json,inputs/qasm_files/general/random_24.qasm,4.334926040988648,53568.025111162,0.0,benchmarks/output/analysis_output/random_24_deterministic.naive_n_dag.schedule.txt
-Random-24,naive_dag,naive,,benchmarks/configs/general/random_24.json,inputs/qasm_files/general/random_24.qasm,0.0862479640054516,94427.68708466589,0.0,benchmarks/output/analysis_output/random_24.naive_dag.schedule.txt
-BV-14,Enola,,,benchmarks/powermove_script.py,bv_n14.qasm,296.76,11992.65,,
-BV-50,Enola,,,benchmarks/powermove_script.py,bv_n50.qasm,661.55,21931.46,,
-BV-70,Enola,,,benchmarks/powermove_script.py,bv_n70.qasm,1527.59,38728.01,,
-QFT-18,Enola,,,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,4332.37,248766.15,,
-QFT-29,Enola,,,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,10050.22,572503.81,,
-VQE-30,Enola,,,benchmarks/powermove_script.py,vqe_n30.qasm,280.16,26691.98,,
-VQE-50,Enola,,,benchmarks/powermove_script.py,vqe_n50.qasm,477.61,46648.89,,
-"[[144,12,12]]",Enola,,,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,355.04,750999.28,,
-Adder-18,Enola,,,benchmarks/powermove_script.py,adder_18.qasm,2792.1,113381.22,,
-QV-20,Enola,,,benchmarks/powermove_script.py,qv_20.qasm,772.0,106910.61,,
-Heisenberg-24,Enola,,,benchmarks/powermove_script.py,heisenberg_24.qasm,3251.73,213841.09,,
-QAOA-24,Enola,,,benchmarks/powermove_script.py,qaoa_24.qasm,998.78,97353.43,,
-Random-24,Enola,,,benchmarks/powermove_script.py,random_24.qasm,1646.63,132233.37,,
-BV-14,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n14.qasm,13.99,6131.07,,
-BV-50,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n50.qasm,8.42,11468.24,,
-BV-70,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n70.qasm,10.67,21977.15,,
-QFT-18,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,122.54,68599.36,,
-QFT-29,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,175.34,131137.92,,
-VQE-30,PowerMove (storage off),,,benchmarks/powermove_script.py,vqe_n30.qasm,15.38,6633.84,,
-VQE-50,PowerMove (storage off),,,benchmarks/powermove_script.py,vqe_n50.qasm,15.05,12772.15,,
-"[[144,12,12]]",PowerMove (storage off),,,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,38.53,257627.7,,
-Adder-18,PowerMove (storage off),,,benchmarks/powermove_script.py,adder_18.qasm,63.43,47262.29,,
-QV-20,PowerMove (storage off),,,benchmarks/powermove_script.py,qv_20.qasm,80.82,17329.78,,
-Heisenberg-24,PowerMove (storage off),,,benchmarks/powermove_script.py,heisenberg_24.qasm,128.6,33229.49,,
-QAOA-24,PowerMove (storage off),,,benchmarks/powermove_script.py,qaoa_24.qasm,58.99,30310.79,,
-Random-24,PowerMove (storage off),,,benchmarks/powermove_script.py,random_24.qasm,62.98,59896.51,,
-QFT-63,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,239.44,339967.39,,
-BV-14,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n14.qasm,13.11,10534.11,,
-BV-50,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n50.qasm,10.65,23007.64,,
-BV-70,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n70.qasm,10.68,45708.92,,
-QFT-18,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,125.02,167133.99,,
-QFT-29,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,178.09,338819.06,,
-VQE-30,PowerMove (storage on),,,benchmarks/powermove_script.py,vqe_n30.qasm,17.05,31860.8,,
-VQE-50,PowerMove (storage on),,,benchmarks/powermove_script.py,vqe_n50.qasm,15.72,66545.08,,
-"[[144,12,12]]",PowerMove (storage on),,,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,36.55,472588.34,,
-Adder-18,PowerMove (storage on),,,benchmarks/powermove_script.py,adder_18.qasm,65.47,122848.97,,
-QV-20,PowerMove (storage on),,,benchmarks/powermove_script.py,qv_20.qasm,83.08,31995.25,,
-Heisenberg-24,PowerMove (storage on),,,benchmarks/powermove_script.py,heisenberg_24.qasm,124.73,60463.16,,
-QAOA-24,PowerMove (storage on),,,benchmarks/powermove_script.py,qaoa_24.qasm,60.76,76537.78,,
-Random-24,PowerMove (storage on),,,benchmarks/powermove_script.py,random_24.qasm,66.68,131041.92,,
-QFT-63,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,236.94,1097641.07,,
+"[[144,12,12]]",naive_n_dag (FastSA),fastsa,,benchmarks/configs/bb144/bb144_n_fastsa_k1000.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,395.3680862579931,215865.333065624,0.0,benchmarks/output/analysis_output/bb144_n_fastsa_k1000.naive_n_dag.schedule.txt
+"[[144,12,12]]",naive_n_dag (deterministic),deterministic,slow,benchmarks/configs/bb144/bb144_n_deterministic_powermove.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,194.24648430000525,10596.189688371522,0.0,benchmarks/output/analysis_output/bb144_n_deterministic_powermove.naive_n_dag.schedule.txt
+"[[144,12,12]]",naive_n_dag (deterministic),deterministic,fast,benchmarks/configs/bb144/bb144_n_deterministic_powermove_noscreen.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,89.49322190400562,11159.329603698618,0.0,benchmarks/output/analysis_output/bb144_n_deterministic_powermove_noscreen.naive_n_dag.schedule.txt
+"[[144,12,12]]",naive_n_dag (random),random,,benchmarks/configs/bb144/bb144_n_random.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,2.205831903993385,248386.1271463804,0.0,benchmarks/output/analysis_output/bb144_n_random.naive_n_dag.schedule.txt
+"[[144,12,12]]",naive_dag,naive,,benchmarks/configs/bb144/bb144_n_fastsa_k1000.json,inputs/qasm_files/qLDPC/bb_n144_k12_d12_cz_syndrome.qasm,0.671479829994496,780621.0190610037,0.0,benchmarks/output/analysis_output/bb144.naive_dag.schedule.txt
+BV-14,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n14.json,inputs/qasm_files/bv/bv_n14.qasm,60.58965693300706,4053.499388385308,0.0,benchmarks/output/analysis_output/bv_n14.naive_n_dag.schedule.txt
+BV-14,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n14_deterministic.json,inputs/qasm_files/bv/bv_n14.qasm,0.0336156180128455,3977.8732331731335,0.0,benchmarks/output/analysis_output/bv_n14_deterministic.naive_n_dag.schedule.txt
+BV-14,naive_dag,naive,,benchmarks/configs/bv/bv_n14.json,inputs/qasm_files/bv/bv_n14.qasm,0.0177053570077987,4666.827483632695,0.0,benchmarks/output/analysis_output/bv_n14.naive_dag.schedule.txt
+BV-50,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n50.json,inputs/qasm_files/bv/bv_n50.qasm,15.407239684005615,8062.424202136168,0.0,benchmarks/output/analysis_output/bv_n50.naive_n_dag.schedule.txt
+BV-50,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n50_deterministic.json,inputs/qasm_files/bv/bv_n50.qasm,0.0541278250020695,7044.025542642882,0.0,benchmarks/output/analysis_output/bv_n50_deterministic.naive_n_dag.schedule.txt
+BV-50,naive_dag,naive,,benchmarks/configs/bv/bv_n50.json,inputs/qasm_files/bv/bv_n50.qasm,0.0301035230077104,10355.802485148128,0.0,benchmarks/output/analysis_output/bv_n50.naive_dag.schedule.txt
+BV-70,naive_n_dag (FastSA),fastsa,,benchmarks/configs/bv/bv_n70.json,inputs/qasm_files/bv/bv_n70.qasm,15.94776307400025,13946.938619424956,0.0,benchmarks/output/analysis_output/bv_n70.naive_n_dag.schedule.txt
+BV-70,naive_n_dag (deterministic),deterministic,,benchmarks/configs/bv/bv_n70_deterministic.json,inputs/qasm_files/bv/bv_n70.qasm,0.083734325991827,12792.758027689497,0.0,benchmarks/output/analysis_output/bv_n70_deterministic.naive_n_dag.schedule.txt
+BV-70,naive_dag,naive,,benchmarks/configs/bv/bv_n70.json,inputs/qasm_files/bv/bv_n70.qasm,0.0446077520027756,16368.54149883197,0.0,benchmarks/output/analysis_output/bv_n70.naive_dag.schedule.txt
+QFT-18,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n18.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,118.25757367399638,64908.89336345253,0.0,benchmarks/output/analysis_output/qft_n18.naive_n_dag.schedule.txt
+QFT-18,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n18_deterministic.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,24.339136857990525,50671.153165314325,0.0,benchmarks/output/analysis_output/qft_n18_deterministic.naive_n_dag.schedule.txt
+QFT-18,naive_dag,naive,,benchmarks/configs/qft/qft_n18.json,inputs/qasm_files/qft/qft_n18_transpiled.qasm,0.2304670760058798,162929.9798197066,0.0,benchmarks/output/analysis_output/qft_n18.naive_dag.schedule.txt
+QFT-29,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n29.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,79.50865386400255,137405.1138314455,0.0,benchmarks/output/analysis_output/qft_n29.naive_n_dag.schedule.txt
+QFT-29,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n29_deterministic.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,10.192816244001731,121412.21105274076,0.0,benchmarks/output/analysis_output/qft_n29_deterministic.naive_n_dag.schedule.txt
+QFT-29,naive_dag,naive,,benchmarks/configs/qft/qft_n29.json,inputs/qasm_files/qft/qft_n29_transpiled.qasm,0.4487107860040851,360989.0510290274,0.0,benchmarks/output/analysis_output/qft_n29.naive_dag.schedule.txt
+QFT-63,naive_n_dag (FastSA),fastsa,,benchmarks/configs/qft/qft_n63.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,21.2726439100079,395081.3821811686,0.0,benchmarks/output/analysis_output/qft_n63.naive_n_dag.schedule.txt
+QFT-63,naive_n_dag (deterministic),deterministic,,benchmarks/configs/qft/qft_n63_deterministic.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,27.288574727004743,245755.0093357245,0.0,benchmarks/output/analysis_output/qft_n63_deterministic.naive_n_dag.schedule.txt
+QFT-63,naive_dag,naive,,benchmarks/configs/qft/qft_n63.json,inputs/qasm_files/qft/qft_n63_transpiled.qasm,1.0671379970008277,1075441.0189284747,0.0,benchmarks/output/analysis_output/qft_n63.naive_dag.schedule.txt
+VQE-30,naive_n_dag (FastSA),fastsa,,benchmarks/configs/vqe/vqe_n30.json,inputs/qasm_files/vqe/vqe_n30.qasm,16.442458196994266,15337.361052585376,0.0,benchmarks/output/analysis_output/vqe_n30.naive_n_dag.schedule.txt
+VQE-30,naive_n_dag (deterministic),deterministic,,benchmarks/configs/vqe/vqe_n30_deterministic.json,inputs/qasm_files/vqe/vqe_n30.qasm,0.0520638409943785,14418.435324069917,0.0,benchmarks/output/analysis_output/vqe_n30_deterministic.naive_n_dag.schedule.txt
+VQE-30,naive_dag,naive,,benchmarks/configs/vqe/vqe_n30.json,inputs/qasm_files/vqe/vqe_n30.qasm,0.0299960099946474,24758.316257055463,0.0,benchmarks/output/analysis_output/vqe_n30.naive_dag.schedule.txt
+VQE-50,naive_n_dag (FastSA),fastsa,,benchmarks/configs/vqe/vqe_n50.json,inputs/qasm_files/vqe/vqe_n50.qasm,17.679452861004393,31006.05497598439,0.0,benchmarks/output/analysis_output/vqe_n50.naive_n_dag.schedule.txt
+VQE-50,naive_n_dag (deterministic),deterministic,,benchmarks/configs/vqe/vqe_n50_deterministic.json,inputs/qasm_files/vqe/vqe_n50.qasm,0.1186959399929037,24674.647455369355,0.0,benchmarks/output/analysis_output/vqe_n50_deterministic.naive_n_dag.schedule.txt
+VQE-50,naive_dag,naive,,benchmarks/configs/vqe/vqe_n50.json,inputs/qasm_files/vqe/vqe_n50.qasm,0.0622416139958659,40841.73193943921,0.0,benchmarks/output/analysis_output/vqe_n50.naive_dag.schedule.txt
+Adder-18,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/adder_18.json,inputs/qasm_files/general/adder_18.qasm,24.170891132991528,32551.616885203028,0.0,benchmarks/output/analysis_output/adder_18.naive_n_dag.schedule.txt
+Adder-18,naive_n_dag (deterministic),deterministic,slow,benchmarks/configs/general/adder_18_deterministic.json,inputs/qasm_files/general/adder_18.qasm,18.25257638900075,25731.85637831024,0.0,benchmarks/output/analysis_output/adder_18_deterministic.naive_n_dag.schedule.txt
+Adder-18,naive_n_dag (deterministic),deterministic,fast,benchmarks/configs/general/adder_18_deterministic_noscreen.json,inputs/qasm_files/general/adder_18.qasm,2.8486577900039265,26898.3284640302,0.0,benchmarks/output/analysis_output/adder_18_deterministic_noscreen.naive_n_dag.schedule.txt
+Adder-18,naive_dag,naive,,benchmarks/configs/general/adder_18.json,inputs/qasm_files/general/adder_18.qasm,0.0707536249974509,57233.11963396912,0.0,benchmarks/output/analysis_output/adder_18.naive_dag.schedule.txt
+QV-20,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/qv_20.json,inputs/qasm_files/general/qv_20.qasm,39.44505237499834,27394.00232478454,0.0,benchmarks/output/analysis_output/qv_20.naive_n_dag.schedule.txt
+QV-20,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/qv_20_deterministic.json,inputs/qasm_files/general/qv_20.qasm,3.741257989007863,19953.335718065373,0.0,benchmarks/output/analysis_output/qv_20_deterministic.naive_n_dag.schedule.txt
+QV-20,naive_dag,naive,,benchmarks/configs/general/qv_20.json,inputs/qasm_files/general/qv_20.qasm,0.1310234809934627,54762.214767321486,0.0,benchmarks/output/analysis_output/qv_20.naive_dag.schedule.txt
+Heisenberg-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/heisenberg_24.json,inputs/qasm_files/general/heisenberg_24.qasm,41.9240493390098,40075.6314188208,0.0,benchmarks/output/analysis_output/heisenberg_24.naive_n_dag.schedule.txt
+Heisenberg-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/heisenberg_24_deterministic.json,inputs/qasm_files/general/heisenberg_24.qasm,3.215421821005293,31451.371776216783,0.0,benchmarks/output/analysis_output/heisenberg_24_deterministic.naive_n_dag.schedule.txt
+Heisenberg-24,naive_dag,naive,,benchmarks/configs/general/heisenberg_24.json,inputs/qasm_files/general/heisenberg_24.qasm,0.1895817500044359,100588.02499728142,0.0,benchmarks/output/analysis_output/heisenberg_24.naive_dag.schedule.txt
+QAOA-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/qaoa_24.json,inputs/qasm_files/general/qaoa_24.qasm,29.207462670005043,25173.079339365948,0.0,benchmarks/output/analysis_output/qaoa_24.naive_n_dag.schedule.txt
+QAOA-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/qaoa_24_deterministic.json,inputs/qasm_files/general/qaoa_24.qasm,2.518753434997052,18466.994218345888,0.0,benchmarks/output/analysis_output/qaoa_24_deterministic.naive_n_dag.schedule.txt
+QAOA-24,naive_dag,naive,,benchmarks/configs/general/qaoa_24.json,inputs/qasm_files/general/qaoa_24.qasm,0.0959601799986558,58402.72856362219,0.0,benchmarks/output/analysis_output/qaoa_24.naive_dag.schedule.txt
+Random-24,naive_n_dag (FastSA),fastsa,,benchmarks/configs/general/random_24.json,inputs/qasm_files/general/random_24.qasm,27.533659965993134,63427.92197486764,0.0,benchmarks/output/analysis_output/random_24.naive_n_dag.schedule.txt
+Random-24,naive_n_dag (deterministic),deterministic,,benchmarks/configs/general/random_24_deterministic.json,inputs/qasm_files/general/random_24.qasm,4.397944386000745,61862.05528100144,0.0,benchmarks/output/analysis_output/random_24_deterministic.naive_n_dag.schedule.txt
+Random-24,naive_dag,naive,,benchmarks/configs/general/random_24.json,inputs/qasm_files/general/random_24.qasm,0.0845360990060726,112615.11611231742,0.0,benchmarks/output/analysis_output/random_24.naive_dag.schedule.txt
+QV-20,PowerMove (storage on),,,benchmarks/powermove_script.py,qv_20.qasm,63.77,73399.52,,
+Heisenberg-24,PowerMove (storage off),,,benchmarks/powermove_script.py,heisenberg_24.qasm,103.39,83086.72,,
+Heisenberg-24,PowerMove (storage on),,,benchmarks/powermove_script.py,heisenberg_24.qasm,99.82,117161.81,,
+QAOA-24,PowerMove (storage off),,,benchmarks/powermove_script.py,qaoa_24.qasm,50.11,70592.55,,
+QAOA-24,PowerMove (storage on),,,benchmarks/powermove_script.py,qaoa_24.qasm,49.55,133587.68,,
+Random-24,PowerMove (storage off),,,benchmarks/powermove_script.py,random_24.qasm,50.16,123671.54,,
+Random-24,PowerMove (storage on),,,benchmarks/powermove_script.py,random_24.qasm,52.0,231897.52,,
+QFT-18,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,103.91,170617.13,,
+QFT-18,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n18_transpiled.qasm,102.48,315272.85,,
+QFT-29,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,140.01,308193.35,,
+QFT-29,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n29_transpiled.qasm,137.09,651440.02,,
+QFT-63,PowerMove (storage off),,,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,191.47,756243.26,,
+QFT-63,PowerMove (storage on),,,benchmarks/powermove_script.py,qft_n63_transpiled.qasm,187.73,1848579.29,,
+"[[144,12,12]]",PowerMove (storage off),,,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,31.05,377861.67,,
+"[[144,12,12]]",PowerMove (storage on),,,benchmarks/powermove_script.py,bb_n144_k12_d12_cz_syndrome.qasm,31.84,666040.65,,
+BV-14,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n14.qasm,11.46,13720.7,,
+BV-14,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n14.qasm,11.59,19151.56,,
+BV-50,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n50.qasm,8.56,24483.92,,
+BV-50,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n50.qasm,7.4,37044.09,,
+BV-70,PowerMove (storage off),,,benchmarks/powermove_script.py,bv_n70.qasm,8.52,44361.38,,
+BV-70,PowerMove (storage on),,,benchmarks/powermove_script.py,bv_n70.qasm,9.43,67826.72,,
+VQE-30,PowerMove (storage off),,,benchmarks/powermove_script.py,vqe_n30.qasm,11.8,16816.06,,
+VQE-30,PowerMove (storage on),,,benchmarks/powermove_script.py,vqe_n30.qasm,11.65,50201.59,,
+VQE-50,PowerMove (storage off),,,benchmarks/powermove_script.py,vqe_n50.qasm,13.05,29811.56,,
+VQE-50,PowerMove (storage on),,,benchmarks/powermove_script.py,vqe_n50.qasm,11.54,96192.72,,
+Adder-18,PowerMove (storage off),,,benchmarks/powermove_script.py,adder_18.qasm,49.93,114853.1,,
+Adder-18,PowerMove (storage on),,,benchmarks/powermove_script.py,adder_18.qasm,49.0,200797.8,,
+QV-20,PowerMove (storage off),,,benchmarks/powermove_script.py,qv_20.qasm,65.19,41107.1,,

@@ -130,13 +130,14 @@ traps and make collision checks simple. At every emitted two-qubit gate:
 ### 5.1 Rydberg-radius pulse separation
 
 `lattice_spacing` (config) is the SLM trap pitch; one grid step is
-`lattice_spacing / 2`. The Rydberg radius is the fixed constant
-`RYDBERG_RADIUS = 15 micrometers` in `dynamics.py`.
+`lattice_spacing / 2`. The Rydberg radius is the optional config key
+`rydberg_radius`; without it, the default `RYDBERG_RADIUS = 15 micrometers` in
+`dynamics.py` is used.
 
 - A gate pair is one grid step apart, so `lattice_spacing / 2` must be strictly
   smaller than the Rydberg radius.
 - Two-qubit gates may share one timestep (one Rydberg pulse) only when every
-  atom of each gate is at least `RYDBERG_RADIUS` from every atom of every other
+  atom of each gate is at least the Rydberg radius from every atom of every other
   gate in that timestep. Atoms exactly at the radius do not conflict. Atoms not
   participating in the pulse are not considered.
 - Gates that would conflict are emitted in separate consecutive timesteps

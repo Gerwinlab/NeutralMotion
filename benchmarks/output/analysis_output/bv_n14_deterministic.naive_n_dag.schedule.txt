@@ -1,106 +1,104 @@
 solver: naive_n_dag
 qasm_file: bv_n14.qasm
 transpile: optimization_level=2 basis_gates=u1,u2,u3,cz,id
-final_time: 3989.0569400442823 microsecond
-lattice_spacing: 14.999999999999998 micrometer
-rydberg_radius: 15 micrometer
+final_time: 3977.8732331731335 microsecond
+lattice_spacing: 12.0 micrometer
+rydberg_radius: 10 micrometer
 random number seed: 0
 
 T=0
 initialize q[0] -> (0,2); q[1] -> (2,0); q[2] -> (2,4); q[3] -> (4,2); q[4] -> (0,0); q[5] -> (0,4); q[6] -> (4,0); q[7] -> (4,4); q[8] -> (0,6); q[9] -> (2,6); q[10] -> (4,6); q[11] -> (6,0); q[12] -> (6,2); q[13] -> (2,2);
 T=1
-u2(pi/2, -pi) q[0]; u2(pi/2, -pi) q[1]; u2(pi/2, -pi) q[2]; u2(pi/2, -pi) q[3]; u2(pi/2, -pi) q[4]; u2(pi/2, -pi) q[5]; u2(pi/2, -pi) q[6]; u2(pi/2, -pi) q[7]; u2(pi/2, -pi) q[8]; u2(pi/2, -pi) q[9]; u2(pi/2, -pi) q[10]; u2(pi/2, -pi) q[11]; u2(pi/2, -pi) q[12]; u3(pi, 0, -pi) q[13];
+u2(0.42200250425590546, 0) q[0]; u2(-pi/4, 0) q[1]; u2(-pi/4, 0) q[2]; u2(-pi/4, 0) q[3]; u2(-pi/4, 0) q[4]; u2(-pi/4, 0) q[5]; u2(-pi/4, 0) q[6]; u2(-pi/4, 0) q[7]; u2(-pi/4, 0) q[8]; u2(-pi/4, 0) q[9]; u2(-pi/4, 0) q[10]; u2(-pi/4, 0) q[11]; u2(2.86019885660711, 0) q[12]; u3(pi, pi/2, -pi/2) q[13];
 T=2
 load q[13] -> (2,2) : (1,2)
 T=3
 cz q[0],q[13];
 T=4
-u2(0, pi/2) q[0];
+u2(-pi, 2.7195901493338885) q[0]; u3(pi, pi/2, pi/2) q[13];
 T=5
-move q[13] (1,2) : (1,1)
+move q[13] (1,2) : (1,0)
 T=6
-move q[13] (1,1) : (2,1)
-T=7
 cz q[1],q[13];
+T=7
+u2(-pi, pi/4) q[1];
 T=8
-u2(0, pi/2) q[1];
+move q[13] (1,0) : (1,3)
 T=9
-move q[13] (2,1) : (2,2)
+move q[13] (1,3) : (2,3)
 T=10
-move q[13] (2,2) : (2,3)
-T=11
 cz q[2],q[13];
+T=11
+u2(-pi, pi/4) q[2];
 T=12
-u2(0, pi/2) q[2];
-T=13
 move q[13] (2,3) : (4,3)
-T=14
+T=13
 cz q[3],q[13];
+T=14
+u2(-pi, pi/4) q[3];
 T=15
-u2(0, pi/2) q[3];
-T=16
 move q[13] (4,3) : (1,3)
-T=17
+T=16
 move q[13] (1,3) : (1,0)
-T=18
+T=17
 cz q[4],q[13];
+T=18
+u2(-pi, pi/4) q[4];
 T=19
-u2(0, pi/2) q[4];
-T=20
 move q[13] (1,0) : (1,4)
-T=21
+T=20
 cz q[5],q[13];
+T=21
+u2(-pi, pi/4) q[5];
 T=22
-u2(0, pi/2) q[5];
-T=23
 move q[13] (1,4) : (1,1)
-T=24
+T=23
 move q[13] (1,1) : (3,1)
-T=25
+T=24
 move q[13] (3,1) : (3,0)
-T=26
+T=25
 cz q[6],q[13];
+T=26
+u2(-pi, pi/4) q[6];
 T=27
-u2(0, pi/2) q[6];
-T=28
 move q[13] (3,0) : (3,4)
-T=29
+T=28
 cz q[7],q[13];
+T=29
+u2(-pi, pi/4) q[7];
 T=30
-u2(0, pi/2) q[7];
-T=31
 move q[13] (3,4) : (3,5)
-T=32
+T=31
 move q[13] (3,5) : (0,5)
-T=33
+T=32
 cz q[8],q[13];
+T=33
+u2(-pi, pi/4) q[8];
 T=34
-u2(0, pi/2) q[8];
-T=35
 move q[13] (0,5) : (3,5)
-T=36
+T=35
 move q[13] (3,5) : (3,6)
-T=37
+T=36
 cz q[9],q[13];
+T=37
+u2(-pi, pi/4) q[9];
 T=38
-u2(0, pi/2) q[9];
-T=39
 cz q[10],q[13];
+T=39
+u2(-pi, pi/4) q[10];
 T=40
-u2(0, pi/2) q[10];
-T=41
 move q[13] (3,6) : (3,1)
-T=42
+T=41
 move q[13] (3,1) : (6,1)
-T=43
+T=42
 cz q[11],q[13];
+T=43
+u2(-pi, pi/4) q[11]; u3(pi, -pi, -pi) q[13];
 T=44
-u2(0, pi/2) q[11];
-T=45
 cz q[12],q[13];
+T=45
+u2(-pi, 0.2813937969826825) q[12]; u2(0, 0) q[13];
 T=46
-u2(0, pi/2) q[12]; u2(0, pi) q[13];
-T=47
 move q[13] (6,1) : (2,1)
-T=48
+T=47
 unload q[13] -> (2,1) : (2,2)
